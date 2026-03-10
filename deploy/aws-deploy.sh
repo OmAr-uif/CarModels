@@ -8,7 +8,7 @@ set -e
 AWS_REGION="us-east-1"
 KEY_NAME="carmodels-key"
 SECURITY_GROUP_NAME="carmodels-sg"
-INSTANCE_TYPE="t2.micro"
+INSTANCE_TYPE="t3.micro"
 APP_NAME="CarModels"
 
 echo "=== Deploying $APP_NAME to AWS EC2 (Free Tier) ==="
