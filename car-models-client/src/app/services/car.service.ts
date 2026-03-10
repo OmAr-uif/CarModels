@@ -9,7 +9,7 @@ import { CarModel } from '../models/car-model';
   providedIn: 'root'
 })
 export class CarService {
-  private baseUrl = 'http://localhost:5140/api/cars';
+  private baseUrl = '/api/cars';
 
   constructor(private http: HttpClient) {}
 

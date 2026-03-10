@@ -1,4 +1,4 @@
-﻿using CarModels.Application.Extensions;
+using CarModels.Application.Extensions;
 using CarModels.Infrastructure.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,18 +14,15 @@ builder.Services.AddInfrastructureServices();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
-        policy.WithOrigins("http://localhost:4200", "http://localhost:80")
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseCors("AllowAngular");
 app.UseAuthorization();
