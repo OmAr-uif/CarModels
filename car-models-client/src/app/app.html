@@ -1,0 +1,110 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">&#128663;</span>
+      </div>
+      <h1>Car Models Explorer</h1>
+      <p class="subtitle">Search and discover car models by make, year, and type</p>
+    </div>
+
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group make-autocomplete">
+          <label for="make">Make</label>
+          <div class="autocomplete-wrapper">
+            <input
+              #makeInput
+              id="make"
+              type="text"
+              [(ngModel)]="makeSearchText"
+              (input)="onMakeSearchInput()"
+              (focus)="onMakeFocus()"
+              placeholder="Type to search makes..."
+              autocomplete="off"
+            />
+            @if (makesLoading) {
+              <span class="input-spinner"></span>
+            }
+          </div>
+          @if (showMakeDropdown && filteredMakes.length > 0) {
+            <ul class="autocomplete-list">
+              @for (make of filteredMakes; track make.makeId) {
+                <li (mousedown)="selectMake(make)" [class.active]="make.makeId === selectedMakeId">
+                  {{ make.makeName }}
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="year">Year</label>
+          <select id="year" [(ngModel)]="selectedYear">
+            <option [ngValue]="null" disabled>-- Select a Year --</option>
+            @for (year of years; track year) {
+              <option [ngValue]="year">{{ year }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type <span class="optional">(optional)</span></label>
+          <select id="vehicleType" [(ngModel)]="selectedVehicleType">
+            <option value="">-- All Types --</option>
+            @for (vt of vehicleTypes; track vt.vehicleTypeId) {
+              <option [value]="vt.vehicleTypeName">{{ vt.vehicleTypeName }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <button class="search-btn" (click)="search()" [disabled]="loading">
+        @if (loading) {
+          <span class="spinner"></span>
+          Searching...
+        } @else {
+          Search Models
+        }
+      </button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-error">
+        <span class="alert-icon">&#9888;</span>
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (models.length > 0) {
+      <div class="results-card">
+        <div class="results-header">
+          <h2>Results</h2>
+          <span class="badge">{{ models.length }} models found</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Vehicle Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (model of models; track model.model_ID; let i = $index) {
+                <tr>
+                  <td class="row-num">{{ i + 1 }}</td>
+                  <td>{{ model.make_Name }}</td>
+                  <td><strong>{{ model.model_Name }}</strong></td>
+                  <td><span class="type-badge">{{ model.vehicleTypeName }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </div>
+</div>
